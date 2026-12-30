@@ -1,86 +1,52 @@
-﻿# Mult Private - Asset Analytics & Advisory Portal
+# Mult Private
 
-Portal demonstrativo de wealth management para consolidação patrimonial, análise de AUM, acompanhamento de captação, consulta de movimentações e geração de relatórios executivos.
+Painel financeiro feito em Python e Streamlit para acompanhar uma carteira de investimentos: patrimônio, captação, movimentações e relatórios.
 
-> Este projeto usa dados fictícios e não representa posições reais de clientes, recomendações de investimento ou integração oficial com instituições financeiras.
+> Todos os dados são fictícios. O projeto não representa clientes reais, não é recomendação de investimento e não tem ligação com instituições financeiras.
 
-## Tecnologias
-
-- Python 3.12+
-- Streamlit
-- Pandas
-- NumPy
-- Plotly
-- OpenPyXL
-- ReportLab
-- CSV e Excel
+![Painel do Mult Private com indicadores e gráficos da carteira](docs/painel.png)
 
 ## Funcionalidades
 
-- Visão patrimonial com AUM, clientes ativos, ticket médio, captação mensal, crescimento e ativo líder.
-- Filtros por período, classe de ativo, produto, praça, status, assessor e busca textual.
-- Analytics de alocação por classe, ativo, cidade, assessor e status.
-- Consulta e ordenação das movimentações da carteira.
-- Upload de bases CSV ou Excel com validação de colunas e tipos.
-- Exportação do recorte filtrado em CSV, Excel formatado e PDF executivo.
-- Base demonstrativa com 1.500 operações e presença concentrada em praças do Ceará.
+- Indicadores de patrimônio, clientes ativos, ticket médio e captação do mês.
+- Filtros por período, classe de ativo, produto, cidade, status e assessor.
+- Gráficos por classe, ativo, cidade, assessor e status.
+- Importação de CSV ou Excel, com validação das colunas e dos tipos.
+- Exportação do recorte filtrado em CSV, Excel e PDF.
+- Base de exemplo com 1.500 operações.
+
+## Tecnologias
+
+Python 3.12, Streamlit, Pandas, NumPy, Plotly, OpenPyXL e ReportLab.
 
 ## Estrutura
 
 ```text
-data/
-  vendas.csv
-reports/
-  relatorio.pdf
-src/
-  charts.py
-  data_generator.py
-  data_loader.py
-  reports.py
-  utils.py
-app.py
-requirements.txt
+app.py      Telas e navegação
+src/        Gráficos, leitura de dados, relatórios e cálculos
+data/       Base de exemplo
 ```
 
 ## Como executar
 
-```powershell
+```bash
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+source .venv/bin/activate      # no Windows: .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Neste workspace:
+Acesso de teste: `demo@multprivate.com.br` com a senha `demo123`. Para trocar, defina `DEMO_EMAIL` e `DEMO_PASSWORD` no ambiente, como mostra o `.env.example`. Esse login serve só para a demonstração.
 
-```powershell
-.\.venv\Scripts\streamlit.cmd run app.py
-```
-
-## Layout obrigatório para upload
+## Formato do arquivo para importação
 
 ```text
 ID da Transação, Data, Cliente, Cidade, Produto, Categoria, Quantidade,
 Valor Unitário, Valor Total, Status, Assessor
 ```
 
-Status aceitos na base demonstrativa: `Ativo`, `Resgatado`, `Pendente` e `Cancelado`.
+O status pode ser `Ativo`, `Resgatado`, `Pendente` ou `Cancelado`.
 
-## Acesso demonstrativo
+## Autor
 
-Credenciais padrão para o ambiente local:
-
-```text
-Email: demo@multprivate.com.br
-Senha: demo123
-```
-
-Para substituir as credenciais sem alterar o código, configure as variáveis antes de iniciar:
-
-```powershell
-$env:DEMO_EMAIL="seu-email@empresa.com"
-$env:DEMO_PASSWORD="uma-senha-segura"
-streamlit run app.py
-```
-
-O arquivo `.env.example` documenta as variáveis esperadas. O login atual é apenas demonstrativo e deve ser substituído por autenticação real antes de uso em produção.
+Pedro Crisóstomo · [LinkedIn](https://www.linkedin.com/in/pedro-cris%C3%B3stomo-190191326) · [GitHub](https://github.com/devpedrocrisostomo)
